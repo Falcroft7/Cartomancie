@@ -13,8 +13,8 @@ function shuffleArcanaCards(cards) {
 }
 
 function saveSpreadReading(spread, drawnCards) {
-  const savedReadings = JSON.parse(localStorage.getItem("cartomancieReadings") || "[]");
-  savedReadings.unshift({
+  const savedReadings = CartomancieStorage.getArray("cartomancieReadings");
+  const nextReadings = [{
     date: new Date().toISOString(),
     spreadName: spread.name,
     cards: drawnCards.map(({ arcana, position, reversed }) => ({
@@ -22,8 +22,8 @@ function saveSpreadReading(spread, drawnCards) {
       position: position.label || position.titleTop || "Position",
       reversed
     }))
-  });
-  localStorage.setItem("cartomancieReadings", JSON.stringify(savedReadings.slice(0, 20)));
+  }, ...savedReadings].slice(0, 20);
+  return CartomancieStorage.set("cartomancieReadings", nextReadings);
 }
 
 function showSpreadDetails(spread, category) {
@@ -38,7 +38,12 @@ function showSpreadDetails(spread, category) {
     <div class="spread-board"></div>
     <div class="spread-explanation">${formatSpreadExplanation(spread.explanation)}</div>
   `;
-  renderPage(spread.name, content, () => showSpreadCategories(category), spread.description);
+  renderPage(
+    spread.name,
+    content,
+    () => CartomancieRouter.navigate("#/tirages"),
+    spread.description
+  );
 
   const board = document.querySelector(".spread-board");
   const spreadType = String(spread.type || "").toLowerCase().trim();
@@ -173,7 +178,7 @@ function showSpreadDetails(spread, category) {
     board.innerHTML = "";
     animationTimers.forEach(clearTimeout);
     animationTimers.length = 0;
-    const includeReversed = localStorage.getItem("cartomancieIncludeReversed") === "true";
+    const includeReversed = CartomancieStorage.getBoolean("cartomancieIncludeReversed");
     const deck = shuffleArcanaCards([...majorArcanaList, ...minorArcanaList]);
     drawnCards = deck.slice(0, positions.length).map((arcana, index) => ({
       arcana,
@@ -190,9 +195,12 @@ function showSpreadDetails(spread, category) {
   saveButton.addEventListener("click", () => {
     if (drawnCards.length === 0) return;
     try {
-      saveSpreadReading(spread, drawnCards);
-      saveButton.classList.add("is-saved");
-      saveButton.querySelector("#saveConfirmationLabel").textContent = "Tirage sauvegardé";
+      if (saveSpreadReading(spread, drawnCards)) {
+        saveButton.classList.add("is-saved");
+        saveButton.querySelector("#saveConfirmationLabel").textContent = "Tirage sauvegardé";
+      } else {
+        saveButton.querySelector("#saveConfirmationLabel").textContent = "Impossible de sauvegarder";
+      }
     } catch (error) {
       console.error("Impossible de sauvegarder ce tirage.", error);
     }

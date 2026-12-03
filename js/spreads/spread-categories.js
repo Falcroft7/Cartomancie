@@ -1,5 +1,5 @@
 function showSpreadCategories(categoryToOpen = null) {
-  const includeReversed = localStorage.getItem("cartomancieIncludeReversed") === "true";
+  const includeReversed = CartomancieStorage.getBoolean("cartomancieIncludeReversed");
   renderPage(
     "Méthodes de tirage",
     `
@@ -14,12 +14,12 @@ function showSpreadCategories(categoryToOpen = null) {
       </div>
       <div id="spreadCategories" class="accordion"></div>
     `,
-    showHome
+    () => CartomancieRouter.navigate("#/")
   );
   const container = document.getElementById("spreadCategories");
-  document.getElementById("spreadJournalButton")?.addEventListener("click", showSpreadJournal);
+  document.getElementById("spreadJournalButton")?.addEventListener("click", () => CartomancieRouter.navigate("#/journal"));
   document.getElementById("includeReversedPreference")?.addEventListener("change", event => {
-    localStorage.setItem("cartomancieIncludeReversed", String(event.target.checked));
+    CartomancieStorage.set("cartomancieIncludeReversed", String(event.target.checked));
   });
 
   Object.keys(spreadsByCategory).forEach(category => {
@@ -45,7 +45,9 @@ function showSpreadCategories(categoryToOpen = null) {
       spreadButton.type = "button";
       spreadButton.className = "spread-link";
       spreadButton.textContent = spread.name;
-      spreadButton.addEventListener("click", () => showSpreadDetails(spread, category));
+      spreadButton.addEventListener("click", () => CartomancieRouter.navigate(
+        `#/tirages/${CartomancieRouter.slugify(category)}/${CartomancieRouter.slugify(spread.name)}`
+      ));
       panel.appendChild(spreadButton);
     });
 

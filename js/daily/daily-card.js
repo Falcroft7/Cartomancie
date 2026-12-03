@@ -36,7 +36,7 @@ function createRevealOverlay(card) {
     instruction.classList.add("clickable");
     flipper.addEventListener("click", () => {
       closeOverlay();
-      showArcanaDetails(card, showHome);
+      CartomancieRouter.navigate(`#/carte/${CartomancieRouter.slugify(card.Nom)}`);
     }, { once: true });
   }, 2500);
   overlay._timerId = timer;

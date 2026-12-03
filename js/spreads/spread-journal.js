@@ -1,12 +1,7 @@
 const SAVED_READINGS_KEY = "cartomancieReadings";
 
 function getSavedReadings() {
-  try {
-    const readings = JSON.parse(localStorage.getItem(SAVED_READINGS_KEY) || "[]");
-    return Array.isArray(readings) ? readings : [];
-  } catch (error) {
-    return [];
-  }
+  return CartomancieStorage.getArray(SAVED_READINGS_KEY);
 }
 
 function formatReadingDate(value) {
@@ -33,7 +28,7 @@ function showSpreadJournal() {
       </div>
       <div id="spreadJournal" class="spread-journal"></div>
     `,
-    showSpreadCategories
+    () => CartomancieRouter.navigate("#/tirages")
   );
 
   const journal = document.getElementById("spreadJournal");
@@ -50,7 +45,7 @@ function showSpreadJournal() {
           <button type="button" id="emptyJournalBackButton">Découvrir les méthodes de tirage</button>
         </div>
       `;
-      journal.querySelector("#emptyJournalBackButton")?.addEventListener("click", showSpreadCategories);
+      journal.querySelector("#emptyJournalBackButton")?.addEventListener("click", () => CartomancieRouter.navigate("#/tirages"));
       return;
     }
 
@@ -81,7 +76,7 @@ function showSpreadJournal() {
       button.addEventListener("click", () => {
         const updatedReadings = getSavedReadings();
         updatedReadings.splice(Number(button.dataset.readingIndex), 1);
-        localStorage.setItem(SAVED_READINGS_KEY, JSON.stringify(updatedReadings));
+        CartomancieStorage.set(SAVED_READINGS_KEY, updatedReadings);
         renderJournal();
       });
     });
@@ -89,13 +84,13 @@ function showSpreadJournal() {
     journal.querySelectorAll(".journal-card-button").forEach(button => {
       button.addEventListener("click", () => {
         const arcana = findArcanaByName(button.dataset.cardName);
-        if (arcana) showArcanaDetails(arcana, showSpreadJournal);
+        if (arcana) showArcanaDetails(arcana, () => CartomancieRouter.navigate("#/journal"));
       });
     });
   };
 
   clearButton.addEventListener("click", () => {
-    localStorage.removeItem(SAVED_READINGS_KEY);
+    CartomancieStorage.remove(SAVED_READINGS_KEY);
     renderJournal();
   });
 

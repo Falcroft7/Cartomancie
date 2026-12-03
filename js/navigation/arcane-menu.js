@@ -8,15 +8,15 @@ function showArcanaMenu() {
       </div>
       <div class="arcana-menu-grid" id="arcanaMenu"></div>
     `,
-    showHome
+    () => CartomancieRouter.navigate("#/")
   );
 
   const container = document.getElementById("arcanaMenu");
-  document.getElementById("compareArcanaButton")?.addEventListener("click", showArcanaComparison);
+  document.getElementById("compareArcanaButton")?.addEventListener("click", () => CartomancieRouter.navigate("#/comparaison"));
   const featuredMajorArcana = majorArcanaList.find(arcana =>
     arcana.Nom.toLowerCase() === "le monde"
   ) || majorArcanaList[0];
-  const majorMenuItem = createArcanaMenuItem(featuredMajorArcana, "Arcanes Majeures", showMajorArcana);
+  const majorMenuItem = createArcanaMenuItem(featuredMajorArcana, "Arcanes Majeures", () => CartomancieRouter.navigate("#/majeures"));
   majorMenuItem.classList.add("major-menu-card");
   container.appendChild(majorMenuItem);
 
@@ -28,7 +28,7 @@ function showArcanaMenu() {
     container.appendChild(createArcanaMenuItem(
       ace,
       getSuitLabel(arcanaSuit),
-      () => showMinorArcana(arcanaSuit)
+      () => CartomancieRouter.navigate(`#/mineures/${CartomancieRouter.slugify(arcanaSuit)}`)
     ));
   });
 }

@@ -62,7 +62,7 @@ function showArcanaComparison() {
         <div id="comparisonResult" class="comparison-result" aria-live="polite"></div>
       </div>
     `,
-    showHome
+    () => CartomancieRouter.navigate("#/cartes")
   );
 
   const firstSelect = document.getElementById("comparisonFirst");

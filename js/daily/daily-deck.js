@@ -2,8 +2,100 @@ function showDeckOfTheDay() {
   revealDailyDeck();
 }
 
+const DECKS_TO_REWORK_KEY = "cartomancieDecksToRework";
+
+function getDeckReviewKey(deck) {
+  return JSON.stringify([deck.name, deck.type, deck.image]);
+}
+
+function showDeckGallery() {
+  const decksToRework = CartomancieStorage.getArray(DECKS_TO_REWORK_KEY);
+  const content = deckList.length
+    ? `<div class="deck-gallery-grid">${deckList.map((deck, index) => {
+      const isMarked = decksToRework.includes(getDeckReviewKey(deck));
+      return `
+        <article class="deck-gallery-card">
+          <div class="deck-gallery-image-container">
+            <button type="button" class="deck-gallery-zoom-button" data-deck-index="${index}" aria-label="Agrandir l'image de ${escapeHTML(deck.name || "ce deck")}">
+              <img class="deck-gallery-image" alt="${escapeHTML(deck.name || "Image du deck")}">
+            </button>
+            <span class="deck-gallery-image-error" hidden>Image indisponible</span>
+          </div>
+          <h3>${escapeHTML(deck.name || "Deck sans nom")}</h3>
+          <p>${escapeHTML(deck.type || "Tarot")}</p>
+          <button type="button" class="deck-review-button${isMarked ? " is-marked" : ""}" data-deck-index="${index}" aria-pressed="${isMarked}">
+            ${isMarked ? "À retravailler ✓" : "À retravailler"}
+          </button>
+        </article>
+      `;
+    }).join("")}</div>`
+    : `<p class="deck-gallery-empty">Aucun deck n'est disponible.</p>`;
+
+  renderPage(
+    "Images des decks",
+    content,
+    () => CartomancieRouter.navigate("#/"),
+    "Parcourez toutes les images pour vérifier leur netteté et repérer celles à retravailler."
+  );
+
+  document.querySelectorAll(".deck-gallery-zoom-button").forEach(button => {
+    const deck = deckList[Number(button.dataset.deckIndex)];
+    const image = button.querySelector(".deck-gallery-image");
+    image.loading = "lazy";
+    const unavailableLabel = image.closest(".deck-gallery-image-container")
+      .querySelector(".deck-gallery-image-error");
+    if (!deck.image || getSafeImagePath(deck.image) !== deck.image) {
+      unavailableLabel.hidden = false;
+      button.disabled = true;
+    }
+    image.addEventListener("error", () => {
+      unavailableLabel.hidden = false;
+      button.disabled = true;
+    }, { once: true });
+    setupImage(image, deck.image, deck.name || "Image du deck");
+    button.addEventListener("click", () => CartomancieRouter.navigate(`#/deck/${CartomancieRouter.slugify(deck.name)}`));
+  });
+
+  document.querySelectorAll(".deck-review-button").forEach(button => {
+    button.addEventListener("click", () => {
+      const deck = deckList[Number(button.dataset.deckIndex)];
+      const deckKey = getDeckReviewKey(deck);
+      const marked = button.getAttribute("aria-pressed") !== "true";
+      const updatedDecksToRework = CartomancieStorage.getArray(DECKS_TO_REWORK_KEY)
+        .filter(key => key !== deckKey);
+      if (marked) updatedDecksToRework.push(deckKey);
+      CartomancieStorage.set(DECKS_TO_REWORK_KEY, updatedDecksToRework);
+      button.setAttribute("aria-pressed", String(marked));
+      button.classList.toggle("is-marked", marked);
+      button.textContent = marked ? "À retravailler ✓" : "À retravailler";
+    });
+  });
+}
+
+function showDeckImagePreview(deck) {
+  closeExistingOverlay();
+  const overlay = document.createElement("div");
+  overlay.id = "revealOverlay";
+  overlay.className = "reveal-overlay deck-image-overlay";
+  overlay.innerHTML = `
+    <div class="deck-image-preview">
+      <h2 class="deck-image-preview-title"></h2>
+      <img class="deck-image-preview-image">
+    </div>
+    <button type="button" class="overlay-close-button" aria-label="Fermer l'aperçu">✕</button>
+  `;
+  document.body.appendChild(overlay);
+  overlay.querySelector(".deck-image-preview-title").textContent = deck.name || "Image du deck";
+  setupOverlay(overlay);
+  setupImage(overlay.querySelector(".deck-image-preview-image"), deck.image, deck.name || "Image du deck");
+  overlay.querySelector(".overlay-close-button").addEventListener("click", () => {
+    closeOverlay();
+    CartomancieRouter.navigate("#/decks");
+  });
+}
+
 function revealDailyDeck() {
-  const includeOracles = localStorage.getItem("cartomancieIncludeOracles") === "true";
+  const includeOracles = CartomancieStorage.getBoolean("cartomancieIncludeOracles");
   const availableDecks = includeOracles
     ? deckList
     : deckList.filter(deck => String(deck.type).trim().toLowerCase() !== "oracle");

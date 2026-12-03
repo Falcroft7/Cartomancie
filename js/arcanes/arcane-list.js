@@ -13,7 +13,7 @@ function createArcanaCard(arcana, onBack) {
     : arcana.Nom || "Carte sans nom";
 
   card.append(image, label);
-  card.addEventListener("click", () => showArcanaDetails(arcana, onBack));
+  card.addEventListener("click", () => CartomancieRouter.navigate(`#/carte/${CartomancieRouter.slugify(arcana.Nom)}`));
   return card;
 }
 
@@ -31,7 +31,7 @@ function showArcanaList(arcanaList, title, onBack) {
 }
 
 function showMajorArcana() {
-  showArcanaList(majorArcanaList, "Arcanes Majeures", showArcanaMenu);
+  showArcanaList(majorArcanaList, "Arcanes Majeures", () => CartomancieRouter.navigate("#/cartes"));
 }
 
 function showMinorArcana(arcanaSuit) {
@@ -39,5 +39,5 @@ function showMinorArcana(arcanaSuit) {
   const filtered = minorArcanaList.filter(arcana =>
     normalizeSuit(arcana.Famille) === normalizedSuit
   );
-  showArcanaList(filtered, `Arcanes Mineures - ${arcanaSuit}`, showArcanaMenu);
+  showArcanaList(filtered, `Arcanes Mineures - ${arcanaSuit}`, () => CartomancieRouter.navigate("#/cartes"));
 }

@@ -5,12 +5,12 @@ function showSpreadCategories(categoryToOpen = null) {
     `
       <div class="spread-journal-link">
         <button type="button" id="spreadJournalButton">Voir le journal</button>
-      </div>
-      <div class="spread-preference">
-        <label>
-          <input type="checkbox" id="includeReversedPreference" ${includeReversed ? "checked" : ""}>
-          <span>Inclure les cartes renversées dans les tirages</span>
-        </label>
+        <div class="spread-preference">
+          <label>
+            <input type="checkbox" id="includeReversedPreference" ${includeReversed ? "checked" : ""}>
+            <span>Inclure les cartes renversées dans les tirages</span>
+          </label>
+        </div>
       </div>
       <div id="spreadCategories" class="accordion"></div>
     `,

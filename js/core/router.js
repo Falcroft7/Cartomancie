@@ -66,7 +66,12 @@ const CartomancieRouter = (() => {
     if (segments[0] === "carte" && segments[1]) {
       const arcana = findArcanaBySlug(segments[1]);
       if (arcana) {
-        globalThis.showArcanaDetails(arcana, () => CartomancieRouter.navigate("#/cartes"));
+        const backPath = arcana.Type === "Majeure"
+          ? "#/majeures"
+          : arcana.Type === "Mineure" && arcana.Famille
+            ? `#/mineures/${slugify(arcana.Famille)}`
+            : "#/cartes";
+        globalThis.showArcanaDetails(arcana, () => CartomancieRouter.navigate(backPath));
       } else {
         globalThis.showArcanaMenu();
       }

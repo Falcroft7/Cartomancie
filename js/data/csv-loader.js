@@ -70,7 +70,7 @@ function normalizeSpreadRows(rows) {
       explanation: row.Explication?.trim() || "",
       positions: parseSpreadPositions(row.Positions, row.Nom),
       direction: row.Sens?.trim() || "",
-      startAngle: row.Depart?.trim() || ""
+      startAngle: row["Départ"]?.trim() || row.Depart?.trim() || ""
     }));
 }
 

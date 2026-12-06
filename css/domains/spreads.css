@@ -8,7 +8,7 @@
 
 .spread-preference {
   max-width: 600px;
-  margin: 0 auto 25px;
+  margin: 12px 0 0;
   padding: 14px 18px;
   background: var(--glass-bg);
   border: var(--glass-border);
@@ -19,8 +19,10 @@
 
 .spread-journal-link {
   display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   justify-content: flex-end;
-  margin: 20px 0;
+  margin: 20px 0 25px;
 }
 
 .spread-journal-link button {
@@ -169,6 +171,7 @@
   font-size: 0.85em;
   line-height: 1.2;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .spread-card.horizontal {
@@ -198,6 +201,7 @@
   letter-spacing: 0;
   text-transform: uppercase;
   text-shadow: 0 0 10px rgba(188, 167, 255, 0.3);
+  white-space: nowrap;
 }
 
 .spread-card.offset {

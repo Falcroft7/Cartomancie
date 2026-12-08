@@ -153,7 +153,8 @@ function showSpreadDetails(spread, category) {
       const centerX = board.clientWidth / 2;
       const centerY = board.clientHeight / 2;
       if (!centerX || !centerY) return;
-      const start = Number.parseFloat(spread.startAngle);
+      const startValue = String(spread.startAngle ?? "").match(/-?\d+(?:[.,]\d+)?/)?.[0];
+      const start = Number.parseFloat(startValue?.replace(",", "."));
       const direction = spread.direction?.toLowerCase().trim() === "anti" ? -1 : 1;
       const angleStart = Number.isFinite(start) ? start : -90;
       const angleStep = 360 / positions.length;

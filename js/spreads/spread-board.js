@@ -39,9 +39,13 @@ function saveSpreadReading(spread, drawnCards) {
 }
 
 function showSpreadDetails(spread, category) {
+  const spreadImagePath = getSafeImagePath(spread.image, "");
   const content = `
-    <div class="spread-board"></div>
-    <div class="spread-explanation">${formatSpreadExplanation(spread.explanation)}</div>
+    <div class="spread-page">
+      ${spreadImagePath ? `<img class="spread-page-background" src="${escapeHTML(spreadImagePath)}" alt="" aria-hidden="true">` : ""}
+      <div class="spread-board"></div>
+      <div class="spread-explanation">${formatSpreadExplanation(spread.explanation)}</div>
+    </div>
   `;
   renderPage(
     spread.name,
@@ -57,6 +61,10 @@ function showSpreadDetails(spread, category) {
       </button>
     `
   );
+
+  document.querySelector(".spread-page-background")?.addEventListener("error", event => {
+    event.currentTarget.remove();
+  }, { once: true });
 
   const board = document.querySelector(".spread-board");
   const spreadType = String(spread.type || "").toLowerCase().trim();

@@ -66,6 +66,7 @@ function normalizeSpreadRows(rows) {
       category: row.Catégorie?.trim() || "Divers",
       name: row.Nom.trim(),
       description: row.Description?.trim() || "",
+      image: row["Image tirage"]?.trim() || "",
       type: normalizeSpreadType(row.Type),
       explanation: row.Explication?.trim() || "",
       positions: parseSpreadPositions(row.Positions, row.Nom),

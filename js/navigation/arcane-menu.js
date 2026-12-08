@@ -3,12 +3,12 @@ function showArcanaMenu() {
   renderPage(
     "Signification des cartes",
     `
-      <div class="arcana-menu-actions">
-        <button type="button" id="compareArcanaButton">Comparer deux cartes</button>
-      </div>
       <div class="arcana-menu-grid" id="arcanaMenu"></div>
     `,
-    () => CartomancieRouter.navigate("#/")
+    () => CartomancieRouter.navigate("#/"),
+    "",
+    "",
+    `<button type="button" id="compareArcanaButton" class="compare-arcana-button">Comparer deux cartes</button>`
   );
 
   const container = document.getElementById("arcanaMenu");

@@ -305,8 +305,20 @@
   line-height: 1.5;
 }
 
+.spread-explanation {
+  display: grid;
+  grid-template-columns: minmax(170px, max-content) minmax(0, 1fr);
+  gap: 8px 18px;
+  text-align: left;
+}
+
 .spread-explanation strong {
+  text-align: right;
   color: var(--primary);
   font-family: 'Cinzel', serif;
   letter-spacing: 0.5px;
+}
+
+.spread-explanation-note {
+  grid-column: 1 / -1;
 }

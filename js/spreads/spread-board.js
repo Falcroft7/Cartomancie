@@ -1,6 +1,18 @@
 function formatSpreadExplanation(value) {
   if (!value) return "";
-  return escapeHTML(value).replace(/^([^:\n]+):/gm, "<strong>$1 :</strong>");
+  return value.split(/\r?\n/).map(line => {
+    const trimmedLine = line.trim();
+    if (!trimmedLine) return "";
+
+    const separatorIndex = trimmedLine.indexOf(":");
+    if (separatorIndex < 0) {
+      return `<span class="spread-explanation-note">${escapeHTML(trimmedLine)}</span>`;
+    }
+
+    const label = trimmedLine.slice(0, separatorIndex).trim();
+    const question = trimmedLine.slice(separatorIndex + 1).trim();
+    return `<strong>${escapeHTML(label)} :</strong><span>${escapeHTML(question)}</span>`;
+  }).join("");
 }
 
 function shuffleArcanaCards(cards) {

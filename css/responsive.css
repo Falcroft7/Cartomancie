@@ -12,6 +12,9 @@
   h1 { font-size: 1.8em; }
   h2 { font-size: 1.5em; }
   .back-button { display: flex; margin: 0 auto 20px; }
+  .sticky-nav.has-actions { flex-wrap: wrap; }
+  .sticky-nav.has-actions .back-button { display: inline-flex; margin: 0; width: auto; max-width: none; }
+  .sticky-nav-actions { flex-wrap: wrap; }
   #arcanaMenu { overflow-x: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 0; }
   .suit-menu-card { min-width: unset; flex: none; width: 100%; }
   .major-menu-card { grid-column: span 2; margin-bottom: 10px; }
@@ -35,6 +38,9 @@
   .arcana-meanings { grid-column: auto; }
   .meaning-positive p, .meaning-negative p { column-count: 1 !important; }
   .back-button { width: 100%; max-width: 250px; font-size: 0.8em; }
+  .sticky-nav.has-actions .back-button { width: auto; }
+  .sticky-nav-actions { width: 100%; }
+  .sticky-nav-actions .spread-preference { flex: 1 1 100%; padding: 4px 0; }
   .spread-board.circular { width: min(320px, 95vw); height: min(320px, 95vw); }
   .spread-board.oval { width: 100%; height: 380px; }
   .spread-board.circular .spread-card-image, .spread-board.oval .spread-card-image { width: 45px; }

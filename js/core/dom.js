@@ -25,14 +25,15 @@ function escapeHTML(value) {
     .replace(/'/g, "&#039;");
 }
 
-function renderPage(title, contentHTML, backAction, description = "", headerActionHTML = "") {
+function renderPage(title, contentHTML, backAction, description = "", headerActionHTML = "", navActionHTML = "") {
   const descHTML = description
     ? `<div class="spread-description">${escapeHTML(description)}</div>`
     : "";
 
   renderApp(`
-    <div class="sticky-nav">
+    <div class="sticky-nav${navActionHTML ? " has-actions" : ""}">
       <a href="#" id="backButton" class="back-button">⬅ Retour</a>
+      ${navActionHTML ? `<div class="sticky-nav-actions">${navActionHTML}</div>` : ""}
     </div>
     <div class="page-content">
       <div class="page-heading">

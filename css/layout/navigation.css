@@ -11,3 +11,16 @@
   border-bottom: 1px solid rgba(241, 211, 89, 0.15);
   margin-bottom: 20px;
 }
+
+.sticky-nav.has-actions {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sticky-nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}

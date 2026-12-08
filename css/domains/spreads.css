@@ -17,13 +17,7 @@
   text-align: center;
 }
 
-.spread-journal-link {
-  display: flex;
-  justify-content: flex-end;
-  margin: 20px 0;
-}
-
-.spread-journal-link button {
+.spread-journal-button {
   padding: 9px 14px;
   border: 1px solid var(--text-muted);
   border-radius: var(--radius-std);
@@ -34,10 +28,19 @@
   font-size: 0.8em;
 }
 
-.spread-journal-link button:hover {
+.spread-journal-button:hover {
   border-color: var(--primary);
   background: var(--secondary);
   box-shadow: var(--glow-light);
+}
+
+.sticky-nav-actions .spread-preference {
+  max-width: none;
+  margin: 0;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  text-align: left;
 }
 
 .spread-preference label {

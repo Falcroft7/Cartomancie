@@ -40,13 +40,6 @@ function saveSpreadReading(spread, drawnCards) {
 
 function showSpreadDetails(spread, category) {
   const content = `
-    <div class="spread-draw-controls">
-      <button type="button" id="saveSpreadButton" disabled>
-        Sauvegarder le tirage
-        <span class="save-confirmation-icon" aria-hidden="true">✓</span>
-        <span class="visually-hidden" id="saveConfirmationLabel"></span>
-      </button>
-    </div>
     <div class="spread-board"></div>
     <div class="spread-explanation">${formatSpreadExplanation(spread.explanation)}</div>
   `;
@@ -54,7 +47,15 @@ function showSpreadDetails(spread, category) {
     spread.name,
     content,
     () => CartomancieRouter.navigate("#/tirages"),
-    spread.description
+    spread.description,
+    "",
+    `
+      <button type="button" id="saveSpreadButton" class="spread-save-button" disabled>
+        Sauvegarder le tirage
+        <span class="save-confirmation-icon" aria-hidden="true">✓</span>
+        <span class="visually-hidden" id="saveConfirmationLabel"></span>
+      </button>
+    `
   );
 
   const board = document.querySelector(".spread-board");

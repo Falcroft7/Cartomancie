@@ -108,6 +108,13 @@ function showSpreadDetails(spread, category) {
       card.appendChild(title);
     }
 
+    if (position.titleLeft) {
+      const titleLeft = document.createElement("div");
+      titleLeft.className = "spread-title-left";
+      titleLeft.textContent = position.titleLeft;
+      card.appendChild(titleLeft);
+    }
+
     const flipper = document.createElement("div");
     flipper.className = "spread-card-flipper";
 

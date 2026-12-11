@@ -42,8 +42,9 @@ function showSpreadDetails(spread, category) {
   const spreadImagePath = getSafeImagePath(spread.image, "");
   const content = `
     <div class="spread-page">
-      ${spreadImagePath ? `<img class="spread-page-background" src="${escapeHTML(spreadImagePath)}" alt="" aria-hidden="true">` : ""}
-      <div class="spread-board"></div>
+      <div class="spread-board">
+        ${spreadImagePath ? `<img class="spread-board-background" src="${escapeHTML(spreadImagePath)}" alt="" aria-hidden="true">` : ""}
+      </div>
       <div class="spread-explanation">${formatSpreadExplanation(spread.explanation)}</div>
     </div>
   `;
@@ -62,7 +63,7 @@ function showSpreadDetails(spread, category) {
     `
   );
 
-  document.querySelector(".spread-page-background")?.addEventListener("error", event => {
+  document.querySelector(".spread-board-background")?.addEventListener("error", event => {
     event.currentTarget.remove();
   }, { once: true });
 
@@ -157,7 +158,7 @@ function showSpreadDetails(spread, category) {
     const maxY = Math.max(...positions.map(position => Number.parseInt(position.y, 10) || 0));
     board.style.display = "grid";
     board.style.gridTemplateRows = `repeat(${maxY + 1}, 130px)`;
-    Array.from(board.children).forEach((card, index) => {
+    Array.from(board.querySelectorAll(".spread-card")).forEach((card, index) => {
       const position = positions[index];
       card.style.gridColumn = (Number.parseInt(position.x, 10) || 0) + 1;
       card.style.gridRow = (Number.parseInt(position.y, 10) || 0) + 1;
@@ -189,7 +190,7 @@ function showSpreadDetails(spread, category) {
       const radiusX = spreadType === "oval" ? centerX * 0.85 : Math.min(centerX, centerY) * 0.7;
       const radiusY = spreadType === "oval" ? centerY * 0.7 : radiusX;
 
-      Array.from(board.children).forEach((card, index) => {
+      Array.from(board.querySelectorAll(".spread-card")).forEach((card, index) => {
         const angle = (angleStart + index * angleStep * direction) * Math.PI / 180;
         card.style.left = `${centerX + radiusX * Math.cos(angle)}px`;
         card.style.top = `${centerY + radiusY * Math.sin(angle)}px`;
@@ -204,7 +205,7 @@ function showSpreadDetails(spread, category) {
   const saveButton = document.getElementById("saveSpreadButton");
 
   const dealSpread = () => {
-    board.innerHTML = "";
+    board.querySelectorAll(".spread-card").forEach(card => card.remove());
     animationTimers.forEach(clearTimeout);
     animationTimers.length = 0;
     const includeReversed = CartomancieStorage.getBoolean("cartomancieIncludeReversed");
